@@ -1,30 +1,32 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:hotel_reservation_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('StayEase Hotels displays the booking form',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const HotelReservationApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('StayEase Hotels'), findsOneWidget);
+    expect(find.text('Book Your Stay'), findsOneWidget);
+    expect(find.text('Full Name'), findsOneWidget);
+    expect(find.text('Email Address'), findsOneWidget);
+    expect(find.text('Available Rooms'), findsOneWidget);
+    expect(find.text('Book Now'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('Empty booking form displays validation errors',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const HotelReservationApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.ensureVisible(find.text('Book Now'));
+    await tester.tap(find.text('Book Now'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Please enter your full name'), findsOneWidget);
+    expect(find.text('Please enter your email address'), findsOneWidget);
+    expect(find.text('Please select a room type'), findsOneWidget);
+    expect(find.text('Please select a check-in date'), findsOneWidget);
+    expect(find.text('Please select a check-out date'), findsOneWidget);
   });
 }
