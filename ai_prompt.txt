@@ -1,0 +1,44 @@
+Context: Flutter hotel reservation application called StayEase Hotels.
+
+Main application file: lib/main.dart.
+Main widget: HotelReservationApp.
+Booking screen: HomeScreen.
+
+Requirement REQ-12: The system shall allow guests to make a hotel reservation by entering valid personal details, selecting check-in and check-out dates, choosing a room type, and confirming their booking.
+
+Acceptance criteria:
+
+AC1 – Empty Form Validation:
+Given the booking form is open,
+When the guest clicks Book Now without entering the required details,
+Then the system displays validation errors for the required fields.
+
+AC2 – Email Validation:
+Given the guest enters an invalid email address,
+When the guest clicks Book Now,
+Then the system displays an email validation error.
+
+AC3 – Check-in and Check-out Date Validation:
+Given the guest selects check-in and check-out dates,
+When the guest selects a check-out date that is not after the check-in date,
+Then the system prevents the invalid date selection.
+
+AC4 – Successful Booking Confirmation:
+Given the guest enters valid details and selects valid booking information,
+When the guest clicks Book Now,
+Then the system displays a booking confirmation dialog containing the reservation details and total price.
+
+AC5 – Room Selection and Price Update:
+Given the guest selects a different room type,
+When the room selection changes,
+Then the system updates the booking price according to the selected room type.
+
+Task:
+Write one Flutter widget test for each acceptance criterion in test/widget_test.dart.
+
+Use flutter_test only.
+Do not modify lib/main.dart.
+Use the existing application widgets and validation messages.
+Each test name must start with its AC number.
+Use specific finders and meaningful expectations.
+Ensure all five tests can run successfully using flutter test.
